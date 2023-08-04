@@ -19,9 +19,8 @@ jobs:
         with:
           node-version: 14.x
       - run: npm install --engine-strict --no-lockfile
-      - run: |
-          git config --global --add safe.directory /github/workspace
-          npm run docs:build
+      - run: npm run docs:build
+      - run: chown root:root .
       - uses: malept/github-action-gh-pages@main # TODO: SHA this
         with:
           defaultBranch: main

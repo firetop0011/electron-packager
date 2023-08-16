@@ -8,11 +8,13 @@ on:
     # tags:
     #   - v[0-9]+.[0-9]+.[0-9]+*
 
-permissions: write-all
+permissions: {}
 
 jobs:
   docs:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9  # tag: v3.5.3
       - name: Fetch all git branches
@@ -26,9 +28,9 @@ jobs:
         with:
           defaultBranch: main
           docsPath: typedoc
-          gitCommitEmail: 'electron-bot@users.noreply.github.com'
+          gitCommitEmail: 'github-actions@github.com'
           gitCommitMessage: 'Publish [skip ci]'
-          gitCommitUser: 'Electron Bot'
+          gitCommitUser: 'github-actions'
           showUnderscoreFiles: true
           versionDocs: true
         env:

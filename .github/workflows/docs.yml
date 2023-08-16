@@ -22,7 +22,7 @@ jobs:
           node-version: 14.x
       - run: npm install --engine-strict --no-lockfile
       - run: npm run docs:build
-      - uses: dsanders11/github-action-gh-pages@test-fix # TODO: SHA this action
+      - uses: dsanders11/github-action-gh-pages@test-fix # TODO: SHA this GH action
         with:
           defaultBranch: main
           docsPath: typedoc

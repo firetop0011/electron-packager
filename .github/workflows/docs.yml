@@ -20,8 +20,7 @@ jobs:
           node-version: 14.x
       - run: npm install --engine-strict --no-lockfile
       - run: npm run docs:build
-      - run: chown root:root .
-      - uses: malept/github-action-gh-pages@main # TODO: SHA this
+      - uses: dsanders11/github-action-gh-pages@test-fix # TODO: SHA this
         with:
           defaultBranch: main
           docsPath: typedoc
